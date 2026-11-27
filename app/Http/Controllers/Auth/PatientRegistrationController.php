@@ -9,6 +9,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
+use Illuminate\Validation\Rules\Password;
 
 class PatientRegistrationController extends Controller
 {
@@ -22,12 +23,17 @@ class PatientRegistrationController extends Controller
         $data = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
-            'password' => ['required', 'string', 'min:12', 'confirmed'],
-            'national_id' => ['required', 'string', 'max:30', 'unique:patient_profiles,national_id'],
+            'password' => ['required', 'string', 'confirmed', Password::min(6)->letters()->numbers()],            'national_id' => ['required', 'string', 'max:30', 'unique:patient_profiles,national_id'],
             'birth_date' => ['required', 'date', 'before_or_equal:today'],
             'sex' => ['required', 'in:F,M,O'],
             'phone' => ['nullable', 'string', 'max:30'],
             'address' => ['nullable', 'string', 'max:255'],
+            ],
+            [
+            'password.min' => 'La contraseña debe tener al menos 6 caracteres.',
+            'password.letters' => 'La contraseña debe incluir al menos una letra.',
+            'password.numbers' => 'La contraseña debe incluir al menos un número.',
+            'password.confirmed' => 'Las contraseñas no coinciden.',
         ]);
 
         $user = DB::transaction(function () use ($data): User {

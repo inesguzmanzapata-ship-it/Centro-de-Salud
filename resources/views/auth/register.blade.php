@@ -89,18 +89,33 @@
                     <fieldset>
                         <legend class="mb-2 text-xs font-bold uppercase tracking-[0.15em] text-slate-500">Seguridad de la cuenta</legend>
                         <div class="grid gap-3 sm:grid-cols-2 lg:gap-y-1">
+                            <p class="text-xs text-slate-500 sm:col-span-2">
+                                La contraseña debe tener al menos seis caracteres e incluir una combinación de números y letras.
+                            </p>
                             <div>
                                 <label for="password" class="mb-1 block text-xs font-semibold text-slate-700">Contraseña <span class="text-teal-700">*</span></label>
                                 <div class="flex items-center gap-2 rounded-xl border border-teal-100 px-3 transition focus-within:border-teal-600 focus-within:ring-4 focus-within:ring-teal-100">
                                     <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-teal-700" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
-                                    <input id="password" name="password" type="password" placeholder="Mínimo 12 caracteres" required minlength="12" autocomplete="new-password" aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}" class="min-w-0 w-full border-0 bg-transparent py-2.5 text-sm outline-none placeholder:text-slate-400">
+                                    <input id="password" name="password" type="password" placeholder="Mínimo 6 caracteres" required minlength="6" autocomplete="new-password" aria-invalid="{{ $errors->has('password') ? 'true' : 'false' }}" class="min-w-0 w-full border-0 bg-transparent py-2.5 text-sm outline-none placeholder:text-slate-400">
+                                     <button type="button" data-toggle="password" aria-label="Mostrar u ocultar contraseña"
+                                                class="shrink-0 text-slate-400 hover:text-teal-700">
+                                            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                        </button>
                                 </div>
                             </div>
                             <div>
                                 <label for="password_confirmation" class="mb-1 block text-xs font-semibold text-slate-700">Confirmar contraseña <span class="text-teal-700">*</span></label>
                                 <div class="flex items-center gap-2 rounded-xl border border-teal-100 px-3 transition focus-within:border-teal-600 focus-within:ring-4 focus-within:ring-teal-100">
                                     <svg viewBox="0 0 24 24" class="size-4 shrink-0 text-teal-700" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/></svg>
-                                    <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Repite la contraseña" required minlength="12" autocomplete="new-password" class="min-w-0 w-full border-0 bg-transparent py-2.5 text-sm outline-none placeholder:text-slate-400">
+                                    <input id="password_confirmation" name="password_confirmation" type="password" placeholder="Repite la contraseña" required minlength="6" autocomplete="new-password" class="min-w-0 w-full border-0 bg-transparent py-2.5 text-sm outline-none placeholder:text-slate-400">
+                                     <button type="button" data-toggle="password" aria-label="Mostrar u ocultar contraseña"
+                                                class="shrink-0 text-slate-400 hover:text-teal-700">
+                                            <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2">
+                                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                                            </svg>
+                                        </button>
                                 </div>
                             </div>
                         </div>
@@ -128,4 +143,13 @@
         </section>
     </div>
 </div>
+
+    <script>
+    document.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const input = document.getElementById(btn.dataset.toggle);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        });
+    });
+    </script>
 @endsection

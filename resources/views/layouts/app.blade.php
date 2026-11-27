@@ -153,10 +153,6 @@
                                 </a>
                             @endif
                         </nav>
-
-                        <div class="hidden border-t border-white/10 p-3 lg:block">
-                            <p class="px-4 py-2 text-xs text-slate-400">Sistema de Gestión · Sprint 4</p>
-                        </div>
                     </aside>
                 @else
                     <aside class="hidden bg-slate-900 lg:block"></aside>
