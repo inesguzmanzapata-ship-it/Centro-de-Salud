@@ -18,6 +18,7 @@ use App\Http\Controllers\NotificationController;
 use App\Models\PatientProfile;
 use App\Models\User;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Patient\PushSubscriptionController;
 
 Route::redirect('/', '/ingresar');
 
@@ -35,7 +36,7 @@ Route::middleware('guest')->group(function (): void {
 
 Route::middleware('auth')->group(function (): void {
     Route::post('/salir', [AuthenticatedSessionController::class, 'destroy'])->name('logout');
-    
+
         // Notificaciones internas
     Route::middleware('role:admin,doctor,staff,receptionist')->group(function (): void {
         Route::get('/notificaciones', [NotificationController::class, 'index'])
@@ -67,6 +68,15 @@ Route::middleware('auth')->group(function (): void {
     Route::middleware('role:patient')->group(function (): void {
         Route::get('/mi-ficha', [PatientProfileController::class, 'edit'])->name('patients.profile.edit');
         Route::put('/mi-ficha', [PatientProfileController::class, 'update'])->name('patients.profile.update');
+    Route::middleware('role:patient')->group(function (): void {
+    Route::post('/paciente/push-subscription', [PushSubscriptionController::class, 'store'])
+        ->name('patient.push-subscriptions.store');
+
+    Route::delete('/paciente/push-subscription', [PushSubscriptionController::class, 'destroy'])
+        ->name('patient.push-subscriptions.destroy');
+    Route::get('/paciente/push/vapid-public-key', [PushSubscriptionController::class, 'publicKey'])
+    ->name('patient.push-subscriptions.public-key');
+});
     });
 
     Route::middleware('role:admin,doctor')->group(function (): void {
