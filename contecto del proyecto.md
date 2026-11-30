@@ -10,7 +10,7 @@ Vamos a desarrollar el "Sistema Web para la Gestión y Control de la Informació
 *   **Infraestructura (Mentalidad de despliegue):** Preparado para VPS.
 
 **Metodología de Trabajo (Scrum):**
-Te presentaré el Sprint Backlog dividido en 3 iteraciones. Tu objetivo es desarrollar el código (Migraciones, Modelos, Controladores, Vistas y Rutas) para cada historia de usuario. 
+Te presentaré el Sprint Backlog dividido en 3 iteraciones. Tu objetivo es desarrollar el -código (Migraciones, Modelos, Controladores, Vistas y Rutas) para cada historia de usuario. 
 *Importante:* Trabajaremos Sprint por Sprint. Cuando te pida iniciar un Sprint, me entregarás el código necesario para completarlo y esperarás mi validación antes de pasar al siguiente.
 
 ---
