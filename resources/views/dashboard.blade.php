@@ -146,6 +146,30 @@
                 <span class="mt-4 inline-flex rounded-full bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800">{{ $roleName }}</span>
             </article>
         </div>
+
+              <article class="mt-6 rounded-2xl border border-teal-200 bg-white p-5 shadow-sm sm:p-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900">
+                        Notificaciones del Centro de Salud
+                    </h2>
+                    <p class="mt-1 text-sm text-slate-500">
+                        Activa las notificaciones para recibir avisos de tus citas.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    id="enable-push-notifications"
+                    class="rounded-xl bg-teal-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-800 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    Activar notificaciones
+                </button>
+            </div>
+        </article>
+
+        <script src="{{ asset('js/push-notifications.js') }}" defer></script>
+
     @elseif ($isAdmissionStaff)
         <div class="grid gap-4 sm:grid-cols-2">
             <a href="{{ route('reception.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-teal-200 hover:shadow-md sm:p-6">
