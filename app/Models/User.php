@@ -82,4 +82,9 @@ class User extends Authenticatable
     {
         return in_array($this->role?->code, $roles, true);
     }
+
+    public function pushSubscriptions()
+{
+    return $this->hasMany(\App\Models\PushSubscription::class);
+}
 }
