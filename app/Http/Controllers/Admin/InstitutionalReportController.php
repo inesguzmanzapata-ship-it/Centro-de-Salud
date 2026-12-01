@@ -89,14 +89,14 @@ class InstitutionalReportController extends Controller
         $start = Carbon::createFromFormat('Y-m', $month)->startOfMonth();
         $end = $start->copy()->endOfMonth();
         $period = [$start->toDateString(), $end->toDateString()];
+        $appointmentQuery = Appointment::query()->whereBetween('appointment_date', $period);
 
         $patientCount = User::query()
             ->whereHas('role', fn (Builder $query) => $query->where('code', 'patient'))
             ->whereBetween('created_at', [$start, $end])
             ->count();
 
-        $appointmentCounts = Appointment::query()
-            ->whereBetween('appointment_date', $period)
+        $appointmentCounts = (clone $appointmentQuery)
             ->select('status')
             ->selectRaw('COUNT(*) as aggregate')
             ->groupBy('status')
@@ -125,7 +125,7 @@ class InstitutionalReportController extends Controller
 
         return [
             'patient_count' => $patientCount,
-            'appointment_count' => (int) $appointmentCounts->sum(),
+            'appointment_count' => (clone $appointmentQuery)->count(),
             'appointment_counts' => [
                 'pending' => (int) $appointmentCounts->get('pending', 0),
                 'confirmed' => (int) $appointmentCounts->get('confirmed', 0),
