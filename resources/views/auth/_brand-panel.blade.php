@@ -1,5 +1,5 @@
 <section class="auth-brand-panel relative isolate flex min-h-64 flex-col justify-between overflow-hidden p-6 text-white sm:p-8 lg:min-h-full lg:p-10"
-    style="background-image: linear-gradient(rgba(13, 116, 110, 0.28), rgba(4, 47, 46, 0.56)), url('{{ asset('images/fondos/fondo-centro-salud.jpg') }}')">
+    style="background-image: linear-gradient(rgba(13, 116, 110, 0.28), rgba(4, 47, 46, 0.56)), url('{{ asset('images/fondos/fondo-centro-salud.webp') }}')">
     <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
         <div class="absolute -right-20 -top-24 size-80 rounded-full bg-sky-200/25 blur-3xl"></div>
         <div class="absolute -bottom-24 -left-20 size-72 rounded-full bg-cyan-300/20 blur-3xl"></div>
