@@ -29,14 +29,13 @@
                 </a>
 
                 @auth 
+                    <div class="flex items-center gap-3 sm:gap-5">
+@if (auth()->user()->hasRole('admin', 'doctor', 'staff', 'receptionist'))
                 @php
     $unreadNotificationsCount = auth()->user()->hasRole('admin')
         ? \Illuminate\Notifications\DatabaseNotification::whereNull('read_at')->count()
         : auth()->user()->unreadNotifications()->count();
 @endphp
-                    <div class="flex items-center gap-3 sm:gap-5">
-                     
-@if (auth()->user()->hasRole('admin', 'doctor', 'staff', 'receptionist'))
     <a href="{{ route('notifications.index') }}"
        class="relative grid size-10 shrink-0 place-items-center rounded-full border border-white/20 text-white transition hover:bg-white/10"
        aria-label="Ver notificaciones">
