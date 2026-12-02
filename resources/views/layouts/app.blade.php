@@ -27,6 +27,13 @@
                         <span class="block text-lg font-bold tracking-tight">San Juan</span>
                     </span>
                 </a>
+                @auth
+                    <button id="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="true"
+                        aria-label="Plegar menú lateral" title="Plegar menú lateral"
+                        class="mr-auto hidden size-9 place-items-center rounded-lg border border-white/20 text-2xl hover:bg-white/10 lg:grid">
+                        <span aria-hidden="true">‹</span>
+                    </button>
+                @endauth
 
                 @auth 
                 @php
@@ -84,9 +91,9 @@
                 @endauth
             </header>
 
-            <div class="grid min-h-[calc(100svh-4rem)] lg:grid-cols-[15rem_minmax(0,1fr)]">
+            <div class="sidebar-layout grid min-h-[calc(100svh-4rem)] lg:grid-cols-[15rem_minmax(0,1fr)]">
                 @auth
-                    <aside class="bg-slate-900 text-slate-200 lg:flex lg:flex-col">
+                    <aside id="sidebar" class="bg-slate-900 text-slate-200 lg:flex lg:w-60 lg:flex-col">
                         <nav aria-label="Navegación principal" class="flex gap-2 overflow-x-auto p-3 lg:flex-1 lg:flex-col lg:gap-1 lg:overflow-visible lg:px-3 lg:py-5">
                             <a href="{{ route('dashboard') }}" @if (request()->routeIs('dashboard')) aria-current="page" @endif class="flex shrink-0 items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition {{ request()->routeIs('dashboard') ? 'bg-teal-700 text-white shadow-sm shadow-teal-950/20 hover:bg-teal-600' : 'text-slate-300 hover:bg-slate-800 hover:text-white' }}">
                                 <svg viewBox="0 0 24 24" class="size-5" fill="currentColor" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1V10Z"/></svg>

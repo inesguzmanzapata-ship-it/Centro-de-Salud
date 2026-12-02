@@ -9,6 +9,26 @@
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
 
+@media (min-width: 64rem) {
+    .sidebar-layout.is-collapsed {
+        grid-template-columns: 0 minmax(0, 1fr);
+    }
+
+    .sidebar-layout.is-collapsed #sidebar {
+        transform: translateX(-100%);
+    }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    .sidebar-layout {
+        transition: grid-template-columns 200ms ease;
+    }
+
+    #sidebar {
+        transition: transform 200ms ease;
+    }
+}
+
 .auth-background {
     background-color: #effaf8;
 }
