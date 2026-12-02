@@ -355,3 +355,8 @@ Si un comando falla durante el mantenimiento, revisa el error antes de continuar
 - [ ] Moodle sigue abriendo y conectando a su base de datos después de habilitar el nuevo sitio.
 - [ ] Puedo abrir `/ingresar` e iniciar sesión.
 - [ ] Tengo una copia de seguridad y sé dónde revisar los registros.
+
+
+
+
+cd /var/www/centro-salud && git pull --ff-only && php8.4 artisan view:clear.
