@@ -360,3 +360,19 @@ Si un comando falla durante el mantenimiento, revisa el error antes de continuar
 
 
 cd /var/www/centro-salud && git pull --ff-only && php8.4 artisan view:clear.
+
+
+
+1. En tu PC, abre la terminal de Visual Studio Code en la carpeta del proyecto y ejecuta:
+#
+git pull --ff-only
+git log -1 --oneline
+#
+2. En el VPS, abre PuTTY y ejecuta:
+#
+cd /var/www/centro-salud
+git status -sb
+#
+Si ves integracion-sprint3...origin/integracion-sprint3 y debajo no hay archivos modificados, ejecuta:
+git pull --ff-only && git log -1 --oneline
+Comprueba que aparezca el mismo código que en tu PC. La salida del pull también te mostrará qué archivos cambiaron
