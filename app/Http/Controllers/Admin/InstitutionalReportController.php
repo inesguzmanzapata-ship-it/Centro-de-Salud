@@ -79,8 +79,12 @@ class InstitutionalReportController extends Controller
     /**
      * @return array{
      *     patient_count: int,
+     *     total_patients: int,
+     *     appointments_today: int,
      *     appointment_count: int,
      *     appointment_counts: array{pending: int, confirmed: int, completed: int, cancelled: int},
+     *     daily: array{labels: array<int, string>, data: array<int, int>},
+     *     trend: array{labels: array<int, string>, data: array<int, int>},
      *     doctors: Collection<int, StaffProfile>
      * }
      */
@@ -96,15 +100,51 @@ class InstitutionalReportController extends Controller
             ->whereBetween('created_at', [$start, $end])
             ->count();
 
+        // Total de pacientes registrados (sin límite de mes)
+        $totalPatients = User::query()
+            ->whereHas('role', fn (Builder $query) => $query->where('code', 'patient'))
+            ->count();
+
+        // Citas programadas para el día de hoy
+        $appointmentsToday = Appointment::query()
+            ->whereDate('appointment_date', today())
+            ->count();
+
         $appointmentCounts = (clone $appointmentQuery)
             ->select('status')
             ->selectRaw('COUNT(*) as aggregate')
             ->groupBy('status')
             ->pluck('aggregate', 'status');
 
+        // Actividad por día del mes seleccionado (los días sin citas cuentan 0)
+        $perDay = (clone $appointmentQuery)
+            ->selectRaw('DATE(appointment_date) as day, COUNT(*) as aggregate')
+            ->groupBy('day')
+            ->pluck('aggregate', 'day');
+
+        $dailyLabels = [];
+        $dailyData = [];
+        for ($day = $start->copy(); $day <= $end; $day->addDay()) {
+            $dailyLabels[] = $day->format('d');
+            $dailyData[] = (int) ($perDay[$day->toDateString()] ?? 0);
+        }
+
+        // Tendencia: los 6 meses que terminan en el mes seleccionado
+        $trendLabels = [];
+        $trendData = [];
+        for ($i = 5; $i >= 0; $i--) {
+            $monthStart = $start->copy()->subMonths($i)->startOfMonth();
+            $monthEnd = $monthStart->copy()->endOfMonth();
+
+            $trendLabels[] = ucfirst($monthStart->copy()->locale('es')->translatedFormat('M'));
+            $trendData[] = Appointment::query()
+                ->whereBetween('appointment_date', [$monthStart->toDateString(), $monthEnd->toDateString()])
+                ->count();
+        }
+
         $doctors = StaffProfile::query()
             ->whereHas('user.role', fn (Builder $query) => $query->where('code', 'doctor'))
-            ->with('user')
+            ->with(['user', 'specialties'])
             ->withCount([
                 'appointments' => fn (Builder $query) => $query->whereBetween('appointment_date', $period),
                 'appointments as completed_appointments_count' => fn (Builder $query) => $query
@@ -123,8 +163,20 @@ class InstitutionalReportController extends Controller
             );
         });
 
+        // Citas por especialidad: se suman las citas de cada médico a cada una de sus especialidades
+        $bySpecialty = [];
+        foreach ($doctors as $doctor) {
+            foreach ($doctor->specialties as $specialty) {
+                $bySpecialty[$specialty->name] = ($bySpecialty[$specialty->name] ?? 0) + $doctor->appointments_count;
+            }
+        }
+        arsort($bySpecialty);
+        $bySpecialty = array_slice($bySpecialty, 0, 8, true);
+
         return [
             'patient_count' => $patientCount,
+            'total_patients' => $totalPatients,
+            'appointments_today' => $appointmentsToday,
             'appointment_count' => (clone $appointmentQuery)->count(),
             'appointment_counts' => [
                 'pending' => (int) $appointmentCounts->get('pending', 0),
@@ -132,6 +184,9 @@ class InstitutionalReportController extends Controller
                 'completed' => (int) $appointmentCounts->get('completed', 0),
                 'cancelled' => (int) $appointmentCounts->get('cancelled', 0),
             ],
+            'daily' => ['labels' => $dailyLabels, 'data' => $dailyData],
+            'trend' => ['labels' => $trendLabels, 'data' => $trendData],
+            'specialties' => ['labels' => array_keys($bySpecialty), 'data' => array_values($bySpecialty)],
             'doctors' => $doctors,
         ];
     }
